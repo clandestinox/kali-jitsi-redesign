@@ -1,0 +1,16 @@
+{
+  "users": [
+    {
+      "username": "admin",
+      "display_name": "XScale Administrator",
+      "role": "admin",
+      "password_sha256": "43bb369d35541b461cc62b52722ff718b8126b2c6a6de88c5f399ef12ba9717e"
+    },
+    {
+      "username": "user",
+      "display_name": "XScale User",
+      "role": "user",
+      "password_sha256": "c6542382418c6db4caa6ec6ace01799b2f8ee6b57ff6a07ccd6ef8ff0f3cac48"
+    }
+  ]
+}

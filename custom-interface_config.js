@@ -1,0 +1,15 @@
+interfaceConfig.APP_NAME = "XScale Teams";
+interfaceConfig.PROVIDER_NAME = "Unifix";
+interfaceConfig.DEFAULT_BACKGROUND = "#05070d";
+interfaceConfig.DEFAULT_WELCOME_PAGE_LOGO_URL = "https://soporte.solucionesunifix.cl/assets/unifix_logo.png";
+interfaceConfig.BRAND_WATERMARK_LINK = "https://www.unifix.cl";
+interfaceConfig.JITSI_WATERMARK_LINK = "https://www.unifix.cl";
+interfaceConfig.SHOW_BRAND_WATERMARK = true;
+interfaceConfig.SHOW_JITSI_WATERMARK = false;
+interfaceConfig.SHOW_POWERED_BY = false;
+interfaceConfig.SHOW_PROMOTIONAL_CLOSE_PAGE = false;
+interfaceConfig.DISPLAY_WELCOME_PAGE_CONTENT = false;
+interfaceConfig.DISPLAY_WELCOME_FOOTER = false;
+interfaceConfig.MOBILE_APP_PROMO = false;
+interfaceConfig.POLICY_LOGO = "https://soporte.solucionesunifix.cl/assets/unifix_logo.png";
+interfaceConfig.DEFAULT_LOGO_URL = "static/xscale/xscale-mark.svg";

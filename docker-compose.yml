@@ -1,0 +1,88 @@
+services:
+  teams-jitsi-web:
+    image: jitsi/web:stable-10888
+    restart: always
+    ports:
+      - "8083:80"
+      - "8444:443"
+    env_file:
+      - ./jitsi.env
+    volumes:
+      - teams_jitsi_web_config:/config
+      - teams_jitsi_web_transcripts:/usr/share/jitsi-meet/transcripts
+      - ./jitsi/web/custom-config.js:/config/custom-config.js:ro
+      - ./jitsi/web/custom-interface_config.js:/config/custom-interface_config.js:ro
+      - ./jitsi/web/body.html:/usr/share/jitsi-meet/body.html:ro
+      - ./jitsi/web/title.html:/usr/share/jitsi-meet/title.html:ro
+      - ./jitsi/web/plugin.head.html:/usr/share/jitsi-meet/plugin.head.html:ro
+      - ./jitsi/web/xscale:/usr/share/jitsi-meet/static/xscale:ro
+      - ./jitsi/web/nginx-custom/xscale-cleanup.conf:/config/nginx-custom/xscale-cleanup.conf:ro
+    depends_on:
+      - teams-prosody
+      - scheduler
+
+  scheduler:
+    build:
+      context: ./scheduler
+    restart: always
+    environment:
+      SCHEDULER_DB: /data/scheduler.sqlite3
+      PUBLIC_BASE_URL: https://teams.solucionesunifix.cl
+      SCHEDULE_INTERNAL_TO: soporte@unifix.cl
+      SCHEDULE_INTERNAL_CC: daniel.jeldres@unifix.cl
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      SMTP_TLS: ${SMTP_TLS:-true}
+    volumes:
+      - scheduler_data:/data
+
+  teams-prosody:
+    image: jitsi/prosody:stable-10888
+    restart: always
+    env_file:
+      - ./jitsi.env
+    volumes:
+      - teams_jitsi_prosody_config:/config
+      - teams_jitsi_prosody_data:/var/lib/prosody
+      - ./prosody/jitsi-meet.cfg.lua:/config/conf.d/jitsi-meet.cfg.lua:ro
+    ports:
+      - "5223:5222"
+
+  teams-jicofo:
+    image: jitsi/jicofo:stable-10888
+    restart: always
+    env_file:
+      - ./jitsi.env
+    volumes:
+      - teams_jicofo_config:/config
+    depends_on:
+      - teams-prosody
+
+  teams-jvb:
+    image: jitsi/jvb:stable-10888
+    restart: always
+    env_file:
+      - ./jitsi.env
+    ports:
+      - "10001:10001/udp"
+      - "4444:4444"
+    volumes:
+      - teams_jvb_config:/config
+      - teams_jvb_data:/var/lib/jitsi-videobridge
+      - teams_jvb_logs:/var/log/jitsi
+    depends_on:
+      - teams-prosody
+
+volumes:
+  scheduler_data:
+  teams_jitsi_web_config:
+  teams_jitsi_web_transcripts:
+  teams_jitsi_prosody_config:
+  teams_jitsi_prosody_data:
+  teams_jicofo_config:
+  teams_jvb_config:
+  teams_jvb_data:
+  teams_jvb_logs:

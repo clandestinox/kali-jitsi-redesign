@@ -1,0 +1,71 @@
+<script>
+  if (location.pathname.replace(/\/+/g, '/') === '/') {
+    document.body.classList.add('xscale-home-active');
+  }
+</script>
+<main class="xscale-home">
+  <header class="xscale-topbar">
+    <div class="xscale-brand">
+      <img src="static/xscale/xscale-mark.svg" alt="XScale">
+      <div>
+        <div class="xscale-logo-text">XScale Teams</div>
+        <div class="xscale-kicker">Infraestructura que crece contigo</div>
+      </div>
+    </div>
+    <div class="xscale-top-actions">
+      <button class="xscale-btn secondary" type="button" data-x-open-calendar>Agendar reunión</button>
+    </div>
+  </header>
+  <section class="xscale-hero" data-x-hero>
+    <div class="xscale-hero-copy">
+      <div class="xscale-eyebrow">UnifixSPA · Tecnología del Futuro</div>
+      <h1 data-x-title>Cloud XScale para reuniones críticas<br><strong>infraestructura robusta</strong></h1>
+      <p>Impulsamos reuniones, infraestructura y continuidad operacional sobre servicios XScale preparados para empresas exigentes.</p>
+      <form class="xscale-join" data-x-form>
+        <input data-x-room type="text" autocomplete="off" placeholder="Nombre de la sala" aria-label="Nombre de la sala">
+        <button class="xscale-btn" type="submit">Iniciar reunión</button>
+      </form>
+      <div class="xscale-audio">
+        <button type="button" data-x-audio aria-label="Control de audio">♪</button>
+        <span data-x-audio-label>Ambiente sonoro corporativo listo</span>
+      </div>
+    </div>
+    <aside class="xscale-service-card">
+      <div>
+        <div class="xscale-eyebrow">Servicios XScale</div>
+        <h2 data-x-card-title>Cloud XScale para reuniones críticas</h2>
+        <p data-x-body>Videoconferencia corporativa apoyada en operación cloud, control por cuenta y servicios listos para ambientes productivos.</p>
+        <div class="xscale-price" data-x-price>Servidores Cloud desde $7.990/mes</div>
+      </div>
+      <div class="xscale-slider-controls">
+        <span class="xscale-dot active"></span>
+        <span class="xscale-dot"></span>
+        <span class="xscale-dot"></span>
+      </div>
+    </aside>
+  </section>
+  <footer class="xscale-foot">
+    <span>Si quieres agendar una reunión, revisemos la agenda aquí.</span>
+    <button class="xscale-btn secondary" type="button" data-x-open-calendar>Ver calendario</button>
+  </footer>
+  <section class="xscale-modal-backdrop" data-x-modal aria-hidden="true">
+    <div class="xscale-modal" role="dialog" aria-modal="true" aria-label="Agenda XScale">
+      <header class="xscale-modal-head">
+        <div>
+          <div class="xscale-eyebrow">Agenda XScale</div>
+          <h2>Si quieres agendar una reunión, revisemos la agenda aquí</h2>
+          <p>Elige un día. Al hacer clic emerge la gestión de horarios disponibles para asegurar la videollamada.</p>
+        </div>
+        <button class="xscale-modal-close" type="button" data-x-close-calendar aria-label="Cerrar">X</button>
+      </header>
+      <div class="xscale-scheduler-grid">
+        <nav class="xscale-days" data-x-days></nav>
+        <section class="xscale-day-workspace" data-x-day-workspace>
+          <h3>Selecciona un día</h3>
+          <p>Los bloques ocupados aparecerán bloqueados.</p>
+        </section>
+      </div>
+    </div>
+  </section>
+  <audio data-x-player src="static/xscale/black-in-back.mp3" loop preload="auto"></audio>
+</main>
